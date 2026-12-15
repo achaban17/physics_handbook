@@ -1,0 +1,65 @@
+name: Build Android APK
+
+on:
+  push:
+    branches: [main]
+    paths: ['app/**', 'models/**', 'index.html', '.github/workflows/build-apk.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - uses: android-actions/setup-android@v3
+
+      - name: Build web part
+        working-directory: app
+        run: |
+          npm ci --ignore-scripts
+          npm run build
+
+      - name: Create Android project
+        working-directory: app
+        run: |
+          npx cap add android
+          node tools/patch-android.mjs
+          npx cap sync android
+
+      - name: Build APK
+        working-directory: app/android
+        run: ./gradlew assembleDebug --no-daemon --stacktrace
+
+      - name: Collect APK
+        run: cp app/android/app/build/outputs/apk/debug/app-debug.apk Alterbuk.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Alterbuk-apk
+          path: Alterbuk.apk
+
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: apk-${{ github.run_number }}
+          name: Альтербук для Android (збірка ${{ github.run_number }})
+          body: |
+            Завантажте файл **Alterbuk.apk** на телефон і встановіть його.
+            Якщо Android попередить про невідоме джерело, дозвольте встановлення для браузера або файлового менеджера.
+          files: Alterbuk.apk
+          make_latest: true

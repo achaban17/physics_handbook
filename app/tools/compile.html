@@ -1,0 +1,11 @@
+<!doctype html><meta charset="utf-8"><body><script type="module">
+import {Compiler} from '../node_modules/mind-ar/dist/mindar-image.prod.js';
+window.compile=async(srcs)=>{
+ const imgs=await Promise.all(srcs.map(s=>new Promise((r,j)=>{const i=new Image();i.onload=()=>r(i);i.onerror=j;i.src=s;})));
+ const c=new Compiler();const t0=performance.now();
+ await c.compileImageTargets(imgs,p=>{window.prog=p;});
+ const buf=c.exportData();let s='';const u=new Uint8Array(buf);for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));
+ return {b64:btoa(s),ms:performance.now()-t0};
+};
+window.ready=true;
+</script>

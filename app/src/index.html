@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#061021">
+<title>Альтербук</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+<!-- ===== Головне меню ===== -->
+<main id="home" class="screen on">
+ <div class="home-in">
+  <header class="hero">
+   <img src="logo.webp" alt="Логотип ліцею" class="logo">
+   <h1>Альтер<b>бук</b></h1>
+   <p class="sub">Навчальний посібник з фізики · §17 Котушка зі струмом</p>
+  </header>
+
+  <button class="mode" id="goWeb">
+   <span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg></span>
+   <span class="tx"><b>Онлайн-посібник</b><small>Інтерактивний посібник із 3D-моделями. Потрібен інтернет.</small></span>
+   <span class="tag net">онлайн</span>
+  </button>
+
+  <button class="mode" id="goAR">
+   <span class="ic"><svg viewBox="0 0 24 24"><path d="M4 8V5h3M20 8V5h-3M4 16v3h3M20 16v3h-3"/><path d="M12 7l5 3v5l-5 3-5-3v-5z"/></svg></span>
+   <span class="tx"><b>AR з друкованим посібником</b><small>Наведіть камеру на сторінку посібника, і на ній з'явиться 3D-модель. Працює без інтернету.</small></span>
+   <span class="tag off">офлайн</span>
+  </button>
+
+  <details class="help">
+   <summary>Як користуватися режимом AR</summary>
+   <ol>
+    <li>Дозвольте застосунку доступ до камери.</li>
+    <li>Наведіть камеру на будь-яку сторінку надрукованого посібника так, щоб сторінка вмістилася в кадр.</li>
+    <li>Коли сторінку розпізнано, на ній з'являється 3D-модель. Тягніть пальцем, щоб її обертати, а двома пальцями змінюйте розмір.</li>
+    <li>Торкніться деталі моделі, щоб побачити її назву й опис.</li>
+    <li>Двічі торкніться моделі або натисніть «3D», щоб відкрити її на весь екран і роздивитися без сторінки.</li>
+   </ol>
+  </details>
+  <p class="foot">Полтава 2026 · Акус Софія</p>
+ </div>
+</main>
+
+<!-- ===== Онлайн-посібник ===== -->
+<section id="web" class="screen">
+ <div class="bar">
+  <button class="btn" data-back aria-label="Назад до меню"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <span class="ttl">Онлайн-посібник</span>
+  <button class="btn" id="webReload" aria-label="Оновити"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg></button>
+ </div>
+ <div class="webwrap">
+  <iframe id="webFrame" title="Онлайн-посібник" allow="fullscreen; xr-spatial-tracking" allowfullscreen></iframe>
+  <div id="webMsg" class="msg" hidden>
+   <b>Немає підключення до інтернету</b>
+   <p>Онлайн-посібник відкривається тільки з інтернетом. Режим AR з друкованим посібником працює і без нього.</p>
+   <div class="row"><button class="pill" id="webRetry">Спробувати ще раз</button><button class="pill hi" id="webToAR">Відкрити AR</button></div>
+  </div>
+  <div id="webLoad" class="spin" hidden><i></i>Завантаження посібника…</div>
+ </div>
+</section>
+
+<!-- ===== AR ===== -->
+<section id="ar" class="screen">
+ <div id="arStage"></div>
+ <div class="bar float">
+  <button class="btn" data-back aria-label="Назад до меню"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <span class="chip" id="arChip">Шукаю сторінку посібника…</span>
+ </div>
+ <div id="scan">
+  <div class="frame"><i></i><i></i><i></i><i></i></div>
+  <p>Наведіть камеру на сторінку посібника</p>
+ </div>
+ <div id="arTools" hidden>
+  <button class="pill" id="arSwitch" hidden></button>
+  <button class="pill" id="arReset">Скинути</button>
+  <button class="pill hi" id="arOpen3d">3D на весь екран</button>
+ </div>
+ <div id="arHint" class="hintline" hidden>Тягніть, щоб обертати · двома пальцями змінюйте розмір · торкніться деталі</div>
+ <div id="arLoad" class="spin"><i></i><span>Запуск камери…</span></div>
+ <div id="arErr" class="msg" hidden>
+  <b>Камера недоступна</b>
+  <p id="arErrText">Дозвольте застосунку доступ до камери в налаштуваннях телефона й спробуйте ще раз.</p>
+  <div class="row"><button class="pill hi" id="arRetry">Спробувати ще раз</button></div>
+ </div>
+</section>
+
+<!-- ===== 3D на весь екран ===== -->
+<section id="viewer" class="screen">
+ <div id="vStage"></div>
+ <div class="bar float">
+  <button class="btn" data-back aria-label="Закрити 3D"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <span class="chip" id="vTitle"></span>
+  <button class="btn" id="vReset" aria-label="Початковий вигляд"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.3-5.6M4 4v5h5"/></svg></button>
+ </div>
+ <div class="hintline">Тягніть, щоб обертати · двома пальцями масштаб · торкніться деталі</div>
+ <div id="vLoad" class="spin" hidden><i></i>Завантаження моделі…</div>
+</section>
+
+<!-- картка деталі -->
+<div id="card" role="dialog" aria-live="polite" hidden>
+ <button class="x" aria-label="Закрити">✕</button>
+ <b></b><p></p>
+</div>
+<div id="toast" role="status"></div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

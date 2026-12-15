@@ -1,0 +1,5 @@
+node_modules/
+www/
+android/
+src/models.gen.js
+tools/*.y4m

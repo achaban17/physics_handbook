@@ -1,0 +1,23 @@
+{
+  "name": "alterbuk-app",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.6.11",
+    "buffer": "^6.0.3",
+    "esbuild": "^0.28.2",
+    "util": "^0.12.5"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.6.11",
+    "@capacitor/app": "^7.1.2",
+    "@capacitor/core": "^7.6.11",
+    "@fontsource/inter": "^5.3.2",
+    "@fontsource/montserrat": "^5.3.1",
+    "mind-ar": "^1.2.5",
+    "three": "^0.160.1"
+  }
+}
